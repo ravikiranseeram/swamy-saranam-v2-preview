@@ -132,12 +132,13 @@ $('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{try{le
 <script>
 // Add the project's public/publishable key here before deployment. Never use a service_role/secret key in this file.
 const SUPABASE_URL = 'https://ltvmztkkyeourgxldruj.supabase.co';
-const SUPABASE_PUBLIC_KEY = 'PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE';
+const SUPABASE_PUBLIC_KEY = 'sb_publishable_dlXF9hpBo5N-7Y9Ct6Fvow_1Q-9Qm9t';
 const loginMsg = document.getElementById('loginMsg');
 const loginGate = document.getElementById('loginGate');
 const appShell = document.getElementById('appShell');
 let authClient = null;
-function showLogin(message='') { appShell.hidden=true; loginGate.hidden=false; loginMsg.textContent=message; }
+let adminBar = null;
+function showLogin(message='') { appShell.hidden=true; loginGate.hidden=false; loginMsg.textContent=message; if (adminBar) { adminBar.remove(); adminBar=null; } }
 async function allowAdmin(session) {
   if (!session) { showLogin(); return; }
   const { data, error } = await authClient.from('profiles').select('role,full_name').eq('id',session.user.id).maybeSingle();
@@ -147,6 +148,7 @@ async function allowAdmin(session) {
     return;
   }
   loginGate.hidden=true; appShell.hidden=false;
+  if (adminBar) adminBar.remove();
   let badge=document.createElement('div'); badge.className='row muted'; badge.style.cssText='justify-content:flex-end;padding:4px 12px';
   badge.innerHTML='<span>Admin: '+String(data.full_name||session.user.email||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span>';
   let out=document.createElement('button');out.className='alt';out.textContent='Logout';out.style.padding='7px 10px';out.onclick=async()=>{await authClient.auth.signOut();showLogin('Logout అయ్యింది.');};badge.append(out);appShell.prepend(badge);

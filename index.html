@@ -1,0 +1,431 @@
+<!doctype html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#211605"><title>SWAMY SARANAM - 1 Lakh Handwriting Tracker</title>
+<style>
+:root{--bg:#100d08;--p:#241b10;--g:#f2cf82;--m:#c4b69b;--l:#634b28}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39270e,#100d08 60%);color:#fff7e7;font-family:system-ui,"Noto Sans Telugu",sans-serif}main{max-width:760px;margin:auto;padding:12px}.hero{text-align:center;padding:12px}.hero h1{color:var(--g);font-size:28px;margin:7px}.muted,.small{color:var(--m);font-size:12px;line-height:1.5}.card{background:linear-gradient(145deg,#2b2112,#1b150c);border:1px solid var(--l);border-radius:16px;padding:13px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.metric small{display:block;color:var(--m);font-size:11px}.metric b{display:block;color:var(--g);font-size:24px;margin-top:4px;font-variant-numeric:tabular-nums}h2{font-size:16px;color:var(--g);margin:0 0 9px}.bar{height:9px;background:#49391f;border-radius:10px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b47a26,#ffe39b)}button{border:0;border-radius:11px;padding:12px;background:linear-gradient(135deg,#f1ce7d,#c28b35);color:#241706;font-weight:800;font-size:14px}button.alt{background:#382a16;color:var(--g);border:1px solid var(--l)}button:disabled{opacity:.4}.actions{display:flex;gap:8px;margin-top:9px}.actions button{flex:1}.live{background:#2a200f;border:1px solid #9b7638;border-radius:14px;padding:11px;margin:9px 0}.livegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}.livegrid small{display:block;color:var(--m);font-size:10px}.livegrid b{display:block;color:var(--g);font-size:16px;margin-top:4px}#pad{width:100%;height:175px;background:#fffdf6;border:2px solid #d7b56c;border-radius:12px;display:block;touch-action:none}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--l);border-radius:20px;padding:4px 8px;color:var(--g);font-size:11px}.timer{font-size:24px;color:var(--g);font-weight:800;font-variant-numeric:tabular-nums}input[type=number]{width:65px;background:#120e08;border:1px solid var(--l);color:white;padding:7px;border-radius:8px}#pageList{height:300px;overflow:auto;background:#171108;border:1px solid var(--l);border-radius:9px;position:relative}#inner{position:relative}.written{height:43px;position:absolute;left:0;right:0;display:flex;align-items:center;gap:8px;background:#fffdf6;border-bottom:1px solid #ddd;color:#87652b;padding:2px 7px}.written img{height:38px;max-width:calc(100% - 40px);object-fit:contain;object-position:left}.written span{font-size:10px;min-width:26px}.writingbox{display:grid;grid-template-columns:1fr;gap:12px;background:transparent;border:0;padding:0;overflow:visible;touch-action:pan-y}.handline{height:150px;background:#fffdf6;border:2px solid #d7b56c;border-radius:12px;position:relative;overflow:hidden}.handline:after{content:'';position:absolute;left:8px;right:8px;bottom:28px;border-bottom:1px solid #dce5f0;pointer-events:none}.writecanvas{width:100%;height:146px;display:block;touch-action:none;position:relative;z-index:1}.writehint{font-size:11px;color:#c4b69b;margin-top:7px}@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+#loginGate{max-width:440px;margin:7vh auto 24px;padding:22px;background:linear-gradient(145deg,#2b2112,#171108);border:1px solid #9b7638;border-radius:20px;box-shadow:0 18px 55px #0008}
+#loginGate h2{text-align:center;font-size:23px;margin:8px 0;color:var(--g)}
+#loginGate label{display:block;color:var(--m);font-size:13px;margin:14px 0 6px}
+#loginGate input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--l);background:#100d08;color:#fff7e7;font-size:16px}
+#loginGate button{width:100%;margin-top:16px;cursor:pointer}
+#loginMsg{min-height:22px;margin-top:12px;color:#ffd58a;font-size:13px;text-align:center}
+#appShell[hidden],#loginGate[hidden]{display:none!important}
+
+#adminDashboard{max-width:1100px;margin:12px auto;padding:12px}
+.adminNav{display:flex;gap:8px;overflow:auto;padding:8px 0;position:sticky;top:0;background:#100d08;z-index:5}
+.adminNav button{white-space:nowrap;flex:0 0 auto}.adminNav button.active{outline:2px solid #ffe39b}
+.adminPanel{display:none}.adminPanel.active{display:block}
+.adminTable{width:100%;border-collapse:collapse;font-size:13px}.adminTable th,.adminTable td{padding:10px 7px;border-bottom:1px solid #634b28;text-align:left;vertical-align:top}.adminTable th{color:#f2cf82}
+.adminNotice{padding:10px;border:1px solid #634b28;border-radius:10px;color:#c4b69b;font-size:12px;line-height:1.5}
+.adminPanel input{display:block;width:100%;max-width:420px;padding:11px;border-radius:9px;border:1px solid var(--l);background:#100d08;color:#fff7e7;margin:6px 0 12px;font-size:15px}.adminPanel label{display:block;color:var(--m);font-size:12px;margin-top:8px}
+@media(max-width:560px){.adminTable{font-size:11px}.adminTable th,.adminTable td{padding:8px 4px}}
+</style></head><body>
+<section id="loginGate">
+  <div style="text-align:center;font-size:30px">🪷</div>
+  <h2>స్వామియే శరణం అయ్యప్ప</h2>
+  <p class="muted" style="text-align:center">SWAMY SARANAM • SECURE LOGIN</p>
+  <div class="actions"><button class="alt" id="adminModeBtn" type="button">Admin</button><button class="alt" id="devoteeModeBtn" type="button">Devotee</button></div>
+  <label for="loginIdentity" id="identityLabel">Admin Email</label>
+  <input id="loginIdentity" type="text" autocomplete="username" placeholder="మీ Admin email">
+  <label for="adminPassword">Password</label>
+  <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+  <button id="adminLoginBtn">Login</button>
+  <div id="loginMsg" role="status"></div>
+  <p class="muted" style="text-align:center">Devotee అకౌంట్లను Admin మాత్రమే సృష్టిస్తారు. Public Signup లేదు.</p>
+</section>
+<div id="appShell" hidden>
+<section id="adminDashboard">
+  <header class="hero"><div>🪷 SWAMY SARANAM</div><h1>Admin Dashboard</h1><div class="muted">V2.0 • Mission Control</div></header>
+  <nav class="adminNav" aria-label="Admin menu">
+    <button class="active" data-panel="overviewPanel">Overview</button>
+    <button data-panel="missionPanel">One Crore Mission</button>
+    <button data-panel="devoteesPanel">Devotee Management</button>
+    <button data-panel="adminHandPanel">Admin Handwriting</button>
+    <button data-panel="deletedPanel">Deleted Devotees</button>
+    <button data-panel="activityPanel">Login & Activity</button>
+    <button data-panel="messagesPanel">Messages</button>
+    <button data-panel="settingsPanel">Settings</button>
+  </nav>
+  <section id="overviewPanel" class="adminPanel active">
+    <div class="grid">
+      <div class="card metric"><small>Active Devotees</small><b id="dashActive">—</b></div>
+      <div class="card metric"><small>Cloud Synced Namams</small><b id="dashTotal">—</b></div>
+      <div class="card metric"><small>One Crore Remaining</small><b id="dashRemaining">—</b></div>
+      <div class="card metric"><small>Mission Progress</small><b id="dashPercent">—</b></div>
+    </div>
+    <div class="card"><div class="row"><h2>Mission Progress</h2><button class="alt" id="refreshDashboard" style="padding:7px 10px">Refresh</button></div><div class="bar"><i id="dashBar"></i></div><p class="small" id="dashStatus">Dashboard data loading…</p></div>
+    <div class="adminNotice">ఈ ప్రారంభ Dashboardలో cloudకి sync అయిన chant_entries మాత్రమే లెక్కించబడతాయి. పాత local IndexedDB handwriting ఇంకా cloudలోకి migrate కాలేదు; అందువల్ల ఈ సంఖ్యను పూర్తి Mission Totalగా భావించవద్దు.</div>
+  </section>
+  <section id="missionPanel" class="adminPanel"><div class="card"><h2>One Crore Mission</h2><p id="missionSummary" class="muted">Cloud-synced devotee counts will appear here.</p><div class="bar"><i id="missionBar"></i></div><div class="grid"><div class="card metric"><small>Goal</small><b>1,00,00,000</b></div><div class="card metric"><small>Synced so far</small><b id="missionTotal">—</b></div></div></div></section>
+  <section id="devoteesPanel" class="adminPanel"><div class="card"><div class="row"><h2>Devotee Management</h2><span class="pill" id="devoteeCount">—</span></div><p class="muted">Registered devotee accounts visible to this Admin.</p><div style="overflow:auto"><table class="adminTable"><thead><tr><th>Name</th><th>Mobile</th><th>Joined</th><th>Cloud Namams</th></tr></thead><tbody id="devoteeRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div><div class="card"><h2>కొత్త Devotee Account</h2><label>పేరు</label><input id="newDevoteeName" type="text" maxlength="80" placeholder="భక్తుడి పేరు"><label>మొబైల్ నంబర్</label><input id="newDevoteePhone" type="tel" inputmode="numeric" maxlength="15" placeholder="10 అంకెల మొబైల్ నంబర్"><label>తాత్కాలిక Password (కనీసం 8 అక్షరాలు)</label><input id="newDevoteePassword" type="password" minlength="8" autocomplete="new-password" placeholder="కొత్త Password"><button id="createDevoteeBtn">Create Devotee</button><p class="small" id="createDevoteeStatus" role="status"></p></div><div class="card"><h2>Devotee Password Reset</h2><label>మొబైల్ నంబర్</label><input id="resetDevoteePhone" type="tel" inputmode="numeric" placeholder="Devotee mobile"><label>కొత్త Password</label><input id="resetDevoteePassword" type="password" minlength="8" autocomplete="new-password" placeholder="కొత్త Password"><button id="resetDevoteeBtn" class="alt">Reset Password</button><p class="small" id="resetDevoteeStatus" role="status"></p></div><p class="adminNotice">Passwords Supabase Authలోనే ఉంటాయి. Adminకి కూడా అసలు Password కనిపించదు.</p></div></section>
+  <section id="adminHandPanel" class="adminPanel"><div class="card"><h2>Admin Handwriting</h2><p class="muted">Your existing handwriting tracker is preserved below. Open it to continue writing.</p><button id="openTracker">Open Admin Handwriting</button></div></section>
+  <section id="deletedPanel" class="adminPanel"><div class="card"><h2>Deleted Devotees</h2><p class="muted">Deletion history and anonymized historical Namam totals will be connected after the retention ledger is implemented. No deletion actions are enabled in this first dashboard build.</p></div></section>
+  <section id="activityPanel" class="adminPanel"><div class="card"><h2>Login & Activity History</h2><p class="muted">Activity audit logging is not enabled yet. We will add server-side audit records before displaying this section.</p></div></section>
+  <section id="messagesPanel" class="adminPanel"><div class="card"><h2>Internal Messages</h2><p class="muted">Admin announcements and devotee inbox will be connected after message tables and server-side limits are in place.</p></div></section>
+  <section id="settingsPanel" class="adminPanel"><div class="card"><h2>System Settings</h2><p class="muted">Role, target, and account settings. Configuration controls will be enabled after the server-side policies are finalized.</p></div></section>
+</section>
+<main id="trackerMain" hidden>
+<header class="hero"><div>🪷 AYYAPPA NAMA LEKHANAM 🪷</div><h1>స్వామియే శరణం అయ్యప్ప</h1><div class="muted">SWAMY SARANAM • LIVE HANDWRITING TRACKER</div></header>
+<section class="grid">
+<div class="card metric"><small>మొత్తం రాసినవి</small><b id="total">0</b></div><div class="card metric"><small>మిగిలినవి</small><b id="remain">1,00,000</b></div><div class="card metric"><small>ఈ రోజు రాసినవి</small><b id="today">0</b></div><div class="card metric"><small>పూర్తి శాతం</small><b id="pct">0%</b></div>
+</section>
+<section class="card"><div class="row"><h2>లక్ష నామాల ప్రగతి</h2><span class="pill" id="days">—</span></div><div class="bar"><i id="allbar"></i></div><div class="small" id="progress">0 / 1,00,000</div></section>
+<!-- Live calculations shown immediately above the drawing canvas -->
+<section class="live"><div class="row"><b style="color:var(--g)">⚡ LIVE రాత వేగం</b><span class="pill" id="liveState">Timer ఆఫ్</span></div><div class="livegrid" style="margin-top:9px"><div><small>ఒక్క నామానికి</small><b id="perName">—</b></div><div><small>గంటకు నామాలు</small><b id="perHour">—</b></div><div><small>ఈరోజు మిగిలిన సమయం</small><b id="todayETA">—</b></div></div><div class="bar"><i id="todaybar"></i></div><div class="small" id="liveText">Start నొక్కి చేతితో రాయండి. తర్వాతి లైన్ ప్రారంభించగానే ఆటో సేవ్ అవుతుంది.</div></section>
+<section class="card"><h2>✍️ రెండు బాక్సుల్లో చేతిరాత</h2>
+<p class="muted">రెండు వేర్వేరు బాక్సులు మాత్రమే ఉంటాయి. ఒక బాక్స్‌లో రాసి రెండో బాక్స్‌లో రాయడం ప్రారంభించగానే మొదటి పేరు ఆటో సేవ్ అయి ఆ బాక్స్ ఖాళీ అవుతుంది. స్క్రోల్ ఉండదు; Save బటన్ అవసరం లేదు. డేటా ఈ బ్రౌజర్‌లోనే సేవ్ అవుతుంది; తరచూ Backup Export చేయండి.</p>
+<div class="row"><span class="small">ఆటో సేవ్ రాత లైన్లు</span><span class="pill" id="cellProgress">0 లైన్లు</span></div>
+<div id="writingBox" class="writingbox"></div>
+<div class="writehint" id="writeHint">మొదటి లైన్‌లో SWAMY SARANAM రాయడం ప్రారంభించండి.</div>
+</section>
+<section class="card"><h2>📊 ఈ రోజు పని లెక్క</h2><div class="grid"><div class="card metric"><small>ఈరోజు లక్ష్యం</small><b id="dayTarget">—</b></div><div class="card metric"><small>ఈరోజు ఇంకా రాయాలి</small><b id="dayRemain">—</b></div><div class="card metric"><small>ఈరోజు రాసిన సమయం</small><b id="spent">0 ని</b></div><div class="card metric"><small>మిగిలిన రాత సమయం</small><b id="workETA">—</b></div></div><div class="row" style="margin-top:8px"><span class="small">రోజుకు కేటాయించే గంటలు</span><input id="hours" type="number" min="1" max="16" value="6"></div><p class="muted" id="dailyAdvice">రాత వేగం నమోదైన తర్వాత లెక్క చూపిస్తాం.</p></section>
+<section class="card"><h2>⏱️ Active Writing Timer</h2><div class="row"><div class="timer" id="timer">00:00:00</div><span class="pill" id="timerState">Timer రెడీ</span></div><div class="actions"><button id="start">Start</button><button class="alt" id="pause">Pause</button><button class="alt" id="reset">Reset</button></div><p class="muted">ప్రతి నామం రాసేటప్పుడు Timer నడపండి. Save చేసిన వెంటనే ఆ నామానికి పట్టిన active time నమోదు అవుతుంది. విరామంలో Pause చేయండి.</p></section>
+<section class="card"><h2>🎯 మొత్తం లక్ష్యానికి మిగిలిన సమయం</h2><div class="grid"><div class="card metric"><small>ప్రస్తుత వేగం / గంట</small><b id="avgRate">—</b></div><div class="card metric"><small>లక్ష్యానికి మిగిలిన సమయం</small><b id="totalETA">—</b></div></div><p class="muted" id="advice">మొదటి 3 నామాల తర్వాత ప్రారంభ అంచనా; 20–30 నామాల తర్వాత మరింత నమ్మదగిన అంచనా.</p></section>
+<section class="card"><div class="row"><h2>📖 చేతిరాత పేజీ</h2><span class="pill" id="pageNo">పేజీ 1</span></div><div class="row"><span class="small" id="pageCount">0 / 5,000</span><div class="actions" style="margin:0"><button class="alt" id="prev">←</button><button class="alt" id="next">→</button></div></div><div id="pageList"><div id="inner"></div></div><p class="small">ఒక్కో పేజీకి 5,000 నామాలు. పూర్తయితే తదుపరి పేజీ ఆటోమేటిక్‌గా మొదలవుతుంది.</p></section>
+<section class="card"><h2>💾 Backup</h2><p class="muted">V2.0 కొత్త ప్రారంభం: Live అయిన తర్వాత రాసే నామాలే ఈ అకౌంట్‌లో ఉంటాయి. పాత Tracker డేటా లేదా పాత Backup ఇక్కడికి తీసుకురాదు.</p><div class="actions"><button class="alt" id="export">Backup Export</button><button class="alt" id="importBtn" disabled title="V2 fresh start: old backups are not imported">Backup Import నిలిపివేయబడింది</button><input id="file" type="file" accept="application/json" hidden></div><p class="small" id="dbstatus">Database సిద్ధమవుతోంది…</p><p class="small" id="cloudStatus">Cloud Sync: Login తర్వాత కనెక్ట్ అవుతుంది.</p></section>
+<p class="muted" style="text-align:center">స్వామియే శరణం అయ్యప్ప 🙏</p>
+</main>
+<script>
+const TARGET=100000,PER=5000;let DB='AyyappaHandwritingLive_v3';const S='names', $=id=>document.getElementById(id),fmt=n=>Math.max(0,Math.floor(n)).toLocaleString('en-IN');
+let db,total=0,today=0,elapsed=0,started=null,interval=null,dirty=false,draw=false,last=null,page=1,urls=[],lineStates=[];
+const day=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(S,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+const allRows=async()=>{const rows=await request(db.transaction(S).objectStore(S).getAll());return rows.filter(x=>!x.duplicate_of)};
+function median(a){if(!a.length)return 0;a=[...a].sort((x,y)=>x-y);let m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function dur(ms){if(!isFinite(ms)||ms<=0)return '—';let s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60;return h?`${h}గం ${m}ని`:`${m}ని ${z}సె`}
+async function refresh(){let rows=await allRows();total=rows.length;let tr=rows.filter(x=>x.day===day());today=tr.length;let remain=Math.max(0,TARGET-total),days=Math.max(1,Math.ceil((new Date(2027,0,8,23,59,59)-new Date())/86400000)),dt=Math.ceil(remain/days),dr=Math.max(0,dt-today),samples=rows.filter(x=>x.ms>0).slice(-30).map(x=>x.ms),avg=median(samples),spent=tr.reduce((a,x)=>a+(x.ms||0),0);
+$('total').textContent=fmt(total);$('remain').textContent=fmt(remain);$('today').textContent=fmt(today);$('pct').textContent=(total/TARGET*100).toFixed(1)+'%';$('allbar').style.width=Math.min(100,total/TARGET*100)+'%';$('progress').textContent=fmt(total)+' / 1,00,000';$('days').textContent=days+' రోజులు';
+$('dayTarget').textContent=fmt(dt);$('dayRemain').textContent=fmt(dr);$('spent').textContent=dur(spent);let need=dr*avg;$('workETA').textContent=avg?dur(need):'—';
+$('perName').textContent=avg?dur(avg):'—';$('perHour').textContent=avg?fmt(3600000/avg):'—';$('todayETA').textContent=avg?dur(need):'—';$('todaybar').style.width=(dt?Math.min(100,today/dt*100):100)+'%';
+let h=Number($('hours').value)||6,budget=h*3600000,remainBudget=Math.max(0,budget-spent);$('liveText').textContent=avg?`आज ${fmt(dt)} लक्ष्यలో ${fmt(dr)} మిగిలాయి • అంచనా ${dur(need)} • రోజువారీ ${h} గంటల బడ్జెట్‌లో ${dur(remainBudget)} మిగిలింది.`:'మొదటి నామం Save అయిన తర్వాత వేగం, గంటకు నామాలు, మిగిలిన సమయం కనిపిస్తాయి.';
+$('dailyAdvice').textContent=avg?`మీ వేగంతో ఈరోజు మిగిలిన ${fmt(dr)} నామాలకు ${dur(need)} అవసరం. రోజువారీ ${h} గంటల బడ్జెట్‌తో పోలిస్తే ${need<=remainBudget?'సమయంలో పూర్తయ్యే అవకాశం ఉంది.':'కేటాయించిన సమయం సరిపోదు; లక్ష్యాన్ని వాస్తవికంగా సర్దుబాటు చేయండి.'}`:'Timer Start చేసి నామం Save చేయండి; అప్పుడు ఈ అంచనా లెక్క మొదలవుతుంది.';
+$('avgRate').textContent=avg?fmt(3600000/avg)+' / గంట':'—';$('totalETA').textContent=avg?dur(remain*avg):'—';$('advice').textContent=samples.length>=20?`చివరి ${samples.length} నామాల మధ్యస్థ సమయం ${dur(avg)}. ఇది మీ Save-to-Save active time ఆధారంగా ఉంటుంది.`:`ఇప్పటివరకు ${samples.length} సమయ నమూనాలు. 20–30 నమూనాల తర్వాత అంచనా మరింత స్థిరంగా ఉంటుంది.`;$('liveState').textContent=started?'Timer నడుస్తోంది':'Timer Pause'}
+
+const LINE_H=146;
+function setupLineCanvas(c){
+ let r=c.getBoundingClientRect(),d=devicePixelRatio||1;
+ c.width=Math.round(r.width*d);c.height=Math.round(LINE_H*d);
+ let x=c.getContext('2d');x.scale(d,d);x.clearRect(0,0,r.width,LINE_H);
+ x.strokeStyle='#251b0d';x.lineWidth=3;x.lineCap='round';x.lineJoin='round';
+}
+function addWritingLine(idx){
+ let box=$('writingBox');
+ let row=document.createElement('div');row.className='handline';row.dataset.index=idx;
+ let c=document.createElement('canvas');c.className='writecanvas';
+ row.append(c);box.append(row);setupLineCanvas(c);
+ let st={canvas:c,row,dirty:false,drawing:false,last:null,index:idx};
+ function pt(e){let r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ c.addEventListener('pointerdown',async e=>{
+   e.preventDefault();
+   let other=lineStates[1-idx];
+   if(other.dirty){
+     await autoSaveLine(other);
+     clearLine(other);
+   }
+   st.drawing=true;st.dirty=true;c.setPointerCapture(e.pointerId);st.last=pt(e);
+   let x=c.getContext('2d');x.beginPath();x.arc(st.last.x,st.last.y,1.3,0,7);x.fill();
+   $('writeHint').textContent='రాస్తున్నారు… మరో బాక్స్‌లో ప్రారంభించగానే ఈ పేరు ఆటో సేవ్ అవుతుంది.';
+ });
+ c.addEventListener('pointermove',e=>{if(!st.drawing)return;e.preventDefault();let q=pt(e),x=c.getContext('2d');x.beginPath();x.moveTo(st.last.x,st.last.y);x.lineTo(q.x,q.y);x.stroke();st.last=q});
+ c.addEventListener('pointerup',()=>{st.drawing=false;st.last=null});
+ c.addEventListener('pointercancel',()=>{st.drawing=false;st.last=null});
+ lineStates[idx]=st;
+}
+function clearLine(st){
+ let c=st.canvas,r=c.getBoundingClientRect(),d=devicePixelRatio||1;
+ c.width=Math.round(r.width*d);c.height=Math.round(LINE_H*d);
+ let x=c.getContext('2d');x.scale(d,d);x.clearRect(0,0,r.width,LINE_H);
+ x.strokeStyle='#251b0d';x.lineWidth=3;x.lineCap='round';x.lineJoin='round';
+ st.dirty=false;st.drawing=false;st.last=null;
+}
+async function autoSaveLine(st){
+ // Lock immediately: rapid pointer events must never save the same writing line twice.
+ if(!st||!st.dirty||st.saving)return;
+ st.saving=true;
+ try{
+  const blob=await new Promise(ok=>st.canvas.toBlob(ok,'image/png'));
+  if(!blob)return;
+  const ms=elapsed+(started?Date.now()-started:0);
+  const savedAt=Date.now(), savedDay=day();
+  const localId=await request(db.transaction(S,'readwrite').objectStore(S).add({blob,day:savedDay,ts:savedAt,ms}));
+  // Mark clean as soon as the local IndexedDB write succeeds. Cloud work must not
+  // block handwriting or cause a second save while the network is slow/offline.
+  st.dirty=false;
+  elapsed=0;if(started)started=Date.now();timerShow();
+  await refresh();
+  let p=Math.floor(total/PER)+1;if(p!==page)page=p;
+  await showPage();
+  $('cellProgress').textContent=fmt(total)+' సేవ్ అయ్యాయి';
+  $('writeHint').textContent='పేరు Localగా సేవ్ అయింది ✓';
+  if(window.swamyCloudSync){
+    Promise.resolve().then(()=>window.swamyCloudSync({id:localId,blob,day:savedDay,ts:savedAt,ms}))
+      .catch(syncErr=>{const cs=$('cloudStatus');if(cs)cs.textContent='Cloud Sync pending: '+(syncErr.message||'మళ్లీ ప్రయత్నించండి');});
+  }
+ } finally {st.saving=false;}
+}
+function initWritingBox(){
+ let box=$('writingBox');box.innerHTML='';lineStates=[];
+ addWritingLine(0);addWritingLine(1);
+ $('cellProgress').textContent='0 లైన్లు';
+}
+function timerShow(){let ms=elapsed+(started?Date.now()-started:0),s=Math.floor(ms/1000);$('timer').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+$('start').onclick=()=>{if(started)return;started=Date.now();$('timerState').textContent='రాస్తున్నారు';interval=setInterval(()=>{timerShow();liveTick()},1000)};
+$('pause').onclick=()=>{if(started){elapsed+=Date.now()-started;started=null;clearInterval(interval);interval=null;timerShow();$('timerState').textContent='Pause';refresh()}};
+$('reset').onclick=()=>{if(started){clearInterval(interval);started=null}elapsed=0;timerShow();$('timerState').textContent='Timer రెడీ';refresh()};
+async function liveTick(){let rows=await allRows(),a=median(rows.filter(x=>x.ms>0).slice(-30).map(x=>x.ms));$('liveState').textContent='Timer నడుస్తోంది';if(a){let days=Math.max(1,Math.ceil((new Date(2027,0,8,23,59,59)-new Date())/86400000)),dr=Math.max(0,Math.ceil((TARGET-rows.length)/days)-rows.filter(x=>x.day===day()).length);$('liveText').textContent=`ప్రస్తుత నామం కోసం timer: ${dur(elapsed+Date.now()-started)} • సగటు ${dur(a)} / నామం • గంటకు ${fmt(3600000/a)} • ఈరోజు మిగిలినవి ${fmt(dr)} • అంచనా ${dur(dr*a)}.`;$('todayETA').textContent=dur(dr*a)}}
+async function showPage(){urls.forEach(URL.revokeObjectURL);urls=[];let rows=(await allRows()).slice((page-1)*PER,page*PER),list=$('pageList'),inner=$('inner'),start=(page-1)*PER;inner.innerHTML='';inner.style.height=rows.length*43+'px';$('pageNo').textContent='పేజీ '+page;$('pageCount').textContent=rows.length+' / 5,000';$('prev').disabled=page<=1;$('next').disabled=page*PER>=total;function paint(){inner.innerHTML='';let a=Math.max(0,Math.floor(list.scrollTop/43)-3),b=Math.min(rows.length,a+Math.ceil(list.clientHeight/43)+8);for(let i=a;i<b;i++){let d=document.createElement('div');d.className='written';d.style.top=i*43+'px';let n=document.createElement('span');n.textContent=String(start+i+1).padStart(4,'0');let im=document.createElement('img'),u=URL.createObjectURL(rows[i].blob);urls.push(u);im.src=u;d.append(n,im);inner.append(d)}}list.onscroll=paint;paint()}
+$('prev').onclick=()=>{if(page>1){page--;showPage()}};$('next').onclick=()=>{if(page*PER<total){page++;showPage()}};
+$('hours').onchange=refresh;
+$('export').onclick=async()=>{let rows=await allRows(),entries=[];for(let x of rows){let png=await new Promise(ok=>{let r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(x.blob)});entries.push({day:x.day,ts:x.ts,ms:x.ms,png})}let u=URL.createObjectURL(new Blob([JSON.stringify({version:3,entries})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='swamy-saranam-live-backup.json';a.click();URL.revokeObjectURL(u)};
+// Backup import intentionally disabled for the clean V2 launch; old data must not enter the new mission.
+// V2 fresh launch: discard legacy local handwriting once per browser. No old backup/import is migrated.
+const FRESH_START_KEY='swamy_saranam_v2_fresh_start_20261219';
+window.swamyDbReady=(async()=>{try{
+ db=await openDB();
+ if(localStorage.getItem(FRESH_START_KEY)!=='done'){
+   await request(db.transaction(S,'readwrite').objectStore(S).clear());
+   localStorage.setItem(FRESH_START_KEY,'done');
+ }
+ $('dbstatus').textContent='V2 కొత్త డేటాబేస్ సిద్ధంగా ఉంది ✓';
+ await refresh();initWritingBox();page=1;await showPage();return db
+ }catch(e){$('dbstatus').textContent='Database error: '+e.message;throw e}})();window.addEventListener('resize',()=>{lineStates.forEach(s=>{if(!s.dirty)setupLineCanvas(s.canvas)})});
+</script>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Add the project's public/publishable key here before deployment. Never use a service_role/secret key in this file.
+const SUPABASE_URL = 'https://ltvmztkkyeourgxldruj.supabase.co';
+const SUPABASE_PUBLIC_KEY = 'sb_publishable_dlXF9hpBo5N-7Y9Ct6Fvow_1Q-9Qm9t';
+const loginMsg = document.getElementById('loginMsg');
+const loginGate = document.getElementById('loginGate');
+const appShell = document.getElementById('appShell');
+let authClient = null;
+let adminBar = null;
+function showLogin(message='') { if(cloudSyncTimer){clearInterval(cloudSyncTimer);cloudSyncTimer=null;} appShell.hidden=true; loginGate.hidden=false; document.getElementById('adminDashboard').hidden=false; document.getElementById('trackerMain').hidden=true; loginMsg.textContent=message; if (adminBar) { adminBar.remove(); adminBar=null; } }
+let loginMode='admin';
+function setLoginMode(mode){loginMode=mode;const devotee=mode==='devotee';document.getElementById('identityLabel').textContent=devotee?'Mobile Number':'Admin Email';document.getElementById('loginIdentity').type=devotee?'tel':'email';document.getElementById('loginIdentity').placeholder=devotee?'మీ మొబైల్ నంబర్':'మీ Admin email';document.getElementById('adminLoginBtn').textContent=devotee?'Devotee Login':'Admin Login';document.getElementById('adminModeBtn').classList.toggle('active',!devotee);document.getElementById('devoteeModeBtn').classList.toggle('active',devotee);loginMsg.textContent='';}
+document.getElementById('adminModeBtn').onclick=()=>setLoginMode('admin');
+document.getElementById('devoteeModeBtn').onclick=()=>setLoginMode('devotee');
+setLoginMode('admin');
+async function activateAccountDatabase(userId){
+  const accountDb='AyyappaHandwritingLive_v3_'+String(userId).replace(/[^a-zA-Z0-9_-]/g,'');
+  if(db && DB===accountDb)return;
+  if(db)db.close();
+  DB=accountDb;
+  db=await openDB();
+  $('dbstatus').textContent='ఈ అకౌంట్‌కు ప్రత్యేక local storage సిద్ధంగా ఉంది ✓';
+  await refresh();initWritingBox();page=1;await showPage();
+}
+async function allowAdmin(session) {
+  // Offline network/auth events must never force a logout. Keep the already verified
+  // in-memory session and local IndexedDB available until connectivity returns.
+  if (!session) {
+    if (!navigator.onLine && swamySession) return;
+    swamySession=null; showLogin(); return;
+  }
+  const { data, error } = await authClient.from('profiles').select('role,full_name,phone').eq('id',session.user.id).maybeSingle();
+  if (error && !navigator.onLine && swamySession && swamySession.user.id===session.user.id) return;
+  if (error || !data || !['admin','devotee'].includes(data.role)) {
+    // Only reject a verified account when the server actually answered online.
+    if (error && !navigator.onLine) return;
+    await authClient.auth.signOut();showLogin('ఈ ఖాతాకు Tracker అనుమతి లేదు.');return;
+  }
+  swamySession=session;
+  try{await activateAccountDatabase(session.user.id);}catch(e){showLogin('ఈ అకౌంట్ storage ప్రారంభం కాలేదు: '+e.message);return;}
+  loginGate.hidden=true;appShell.hidden=false;
+  const isAdmin=data.role==='admin';
+  document.getElementById('adminDashboard').hidden=!isAdmin;
+  document.getElementById('trackerMain').hidden=isAdmin;
+  if(isAdmin)loadAdminDashboard();
+  cloudStatus('కనెక్ట్ అవుతోంది…');
+  await runCloudSync();
+  startCloudSyncSchedule();
+  if(adminBar)adminBar.remove();
+  let badge=document.createElement('div');badge.className='row muted';badge.style.cssText='justify-content:flex-end;padding:4px 12px';
+  const who=data.role==='admin'?'Admin: '+(data.full_name||session.user.email||''):(data.full_name||'Devotee');
+  let label=document.createElement('span');label.textContent=who;badge.append(label);
+  let out=document.createElement('button');out.className='alt';out.textContent='Logout';out.style.padding='7px 10px';out.onclick=async()=>{swamySession=null;await authClient.auth.signOut();showLogin('Logout అయ్యింది.');};badge.append(out);appShell.prepend(badge);adminBar=badge;
+}
+
+const CRORE_GOAL=10000000;
+const adminFmt=n=>Math.max(0,Number(n)||0).toLocaleString('en-IN');
+function adminEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let swamySession=null;
+const deviceKey='swamy_saranam_device_v1';
+function getDeviceId(){let v=localStorage.getItem(deviceKey);if(!v){v=(crypto.randomUUID?crypto.randomUUID():('dev-'+Date.now()+'-'+Math.random().toString(16).slice(2)));localStorage.setItem(deviceKey,v)}return v}
+function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error||new Error('Image conversion failed'));r.readAsDataURL(blob)})}
+function dataUrlToBlob(url){return fetch(url).then(r=>r.blob())}
+function cloudStatus(msg){const el=document.getElementById('cloudStatus');if(el)el.textContent='Cloud Sync: '+msg}
+async function markLocalCloudId(row, cloudId){
+  if(!db||!row||!row.id||!cloudId)return;
+  const saved={...row,cloud_entry_id:cloudId};
+  await request(db.transaction(S,'readwrite').objectStore(S).put(saved));
+}
+async function syncOneLocal(row){
+  if(!swamySession||!db)throw new Error('Login / local database లేదు');
+  if(row.cloud_entry_id)return row.cloud_entry_id;
+  const entryId=`local-${swamySession.user.id}-${row.id}`;
+  const {data:existing,error:checkErr}=await authClient.from('chant_entries').select('id').eq('user_id',swamySession.user.id).eq('client_entry_id',entryId).maybeSingle();
+  if(checkErr)throw checkErr;
+  if(existing){await markLocalCloudId(row,existing.id);return existing.id;}
+  const png=await blobToDataUrl(row.blob);
+  const payload={user_id:swamySession.user.id,client_entry_id:entryId,device_id:getDeviceId(),handwriting_data:{version:1,png,day:row.day,ts:row.ts,ms:row.ms||0},chant_count:1};
+  const {data,error}=await authClient.from('chant_entries').insert(payload).select('id').single();
+  if(error){
+    if(error.code==='23505'){
+      const {data:duplicate,error:duplicateErr}=await authClient.from('chant_entries').select('id').eq('user_id',swamySession.user.id).eq('client_entry_id',entryId).single();
+      if(duplicateErr)throw duplicateErr;
+      await markLocalCloudId(row,duplicate.id);return duplicate.id;
+    }
+    throw error;
+  }
+  await markLocalCloudId(row,data.id);
+  return data.id;
+}
+async function pushPendingLocalEntries(){
+  const rows=await request(db.transaction(S,'readonly').objectStore(S).getAll());
+  const pending=rows.filter(row=>!row.cloud_entry_id);
+  let synced=0,failed=0;
+  for(const row of pending){
+    try{await syncOneLocal(row);synced++;}
+    catch(e){failed++;console.warn('Cloud sync pending for local entry',row.id,e);}
+  }
+  return {synced,failed};
+}
+async function pullCloudEntries(){
+  await window.swamyDbReady;
+  const local=await request(db.transaction(S,'readonly').objectStore(S).getAll());
+  const knownCloudIds=new Set(local.map(x=>x.cloud_entry_id).filter(Boolean));
+  // Match only by stable client_entry_id. Never merge handwriting by PNG equality:
+  // two separately written Namams can produce identical image bytes.
+  const localByClientId=new Map(local.map(x=>[x.client_entry_id || `local-${swamySession.user.id}-${x.id}`,x]));
+  let from=0,added=0,matched=0;
+  while(true){
+    const {data,error}=await authClient.from('chant_entries').select('id,client_entry_id,handwriting_data,chant_count,created_at').eq('user_id',swamySession.user.id).order('created_at',{ascending:true}).range(from,from+499);
+    if(error)throw error;
+    for(const row of (data||[])){
+      if(knownCloudIds.has(row.id))continue;
+      const matchedLocal=localByClientId.get(row.client_entry_id);
+      if(matchedLocal){await markLocalCloudId(matchedLocal,row.id);knownCloudIds.add(row.id);matched++;continue;}
+      const h=row.handwriting_data||{};
+      if(typeof h.png!=='string'||!h.png.startsWith('data:image/'))continue;
+      const blob=await dataUrlToBlob(h.png);
+      const newId=await request(db.transaction(S,'readwrite').objectStore(S).add({blob,day:h.day||String(row.created_at||'').slice(0,10),ts:h.ts||Date.parse(row.created_at)||Date.now(),ms:h.ms||0,cloud_entry_id:row.id,client_entry_id:row.client_entry_id}));
+      const newLocal={id:newId,cloud_entry_id:row.id,client_entry_id:row.client_entry_id};
+      localByClientId.set(row.client_entry_id,newLocal);
+      knownCloudIds.add(row.id);added++;
+    }
+    if(!data||data.length<500)break;from+=500;
+  }
+  await refresh();page=Math.max(1,Math.ceil(Math.max(1,total)/PER));await showPage();
+  return {added,matched};
+}
+let cloudSyncBusy=false,cloudSyncTimer=null;
+async function runCloudSync(){
+  if(!swamySession||!db||cloudSyncBusy)return;
+  cloudSyncBusy=true;
+  try{
+    const first=await pullCloudEntries();
+    const pushed=await pushPendingLocalEntries();
+    const last=await pullCloudEntries();
+    cloudStatus(`Sync ✓ • ${first.added+last.added} కొత్తవి వచ్చాయి • ${pushed.synced} పంపించాం${pushed.failed?` • ${pushed.failed} pending`:''}`);
+  }catch(e){cloudStatus('Sync సమస్య: '+(e.message||'మళ్లీ ప్రయత్నించండి'));}
+  finally{cloudSyncBusy=false;}
+}
+function startCloudSyncSchedule(){
+  if(cloudSyncTimer)clearInterval(cloudSyncTimer);
+  cloudSyncTimer=setInterval(runCloudSync,20000);
+}
+window.addEventListener('online',runCloudSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')runCloudSync()});
+window.swamyCloudSync=async row=>{await syncOneLocal(row);cloudStatus('ఈ నామం Cloudలో సేవ్ అయింది ✓')};
+async function loadAdminDashboard(){
+  const status=document.getElementById('dashStatus');
+  status.textContent='Supabase నుంచి వివరాలు తీసుకుంటున్నాం…';
+  try{
+    const [p,e]=await Promise.all([
+      authClient.from('profiles').select('id,full_name,phone,role,created_at').eq('role','devotee').order('created_at',{ascending:false}),
+      authClient.from('chant_entries').select('user_id,chant_count')
+    ]);
+    if(p.error) throw p.error; if(e.error) throw e.error;
+    const profiles=p.data||[], entries=e.data||[];
+    const counts={}; let total=0;
+    for(const row of entries){const n=Math.max(0,Number(row.chant_count)||0);counts[row.user_id]=(counts[row.user_id]||0)+n;total+=n;}
+    const pct=Math.min(100,total/CRORE_GOAL*100), remaining=Math.max(0,CRORE_GOAL-total);
+    document.getElementById('dashActive').textContent=adminFmt(profiles.length);
+    document.getElementById('dashTotal').textContent=adminFmt(total);
+    document.getElementById('dashRemaining').textContent=adminFmt(remaining);
+    document.getElementById('dashPercent').textContent=pct.toFixed(3)+'%';
+    document.getElementById('dashBar').style.width=pct+'%';
+    document.getElementById('missionBar').style.width=pct+'%';
+    document.getElementById('missionTotal').textContent=adminFmt(total);
+    document.getElementById('missionSummary').textContent=`${adminFmt(total)} cloud-synced Namams నమోదయ్యాయి. ఇంకా ${adminFmt(remaining)} మిగిలి ఉన్నాయి.`;
+    document.getElementById('devoteeCount').textContent=profiles.length+' accounts';
+    document.getElementById('devoteeRows').innerHTML=profiles.length?profiles.map(x=>`<tr><td>${adminEsc(x.full_name||'—')}</td><td>${adminEsc(x.phone||'—')}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString('en-IN'):'—'}</td><td>${adminFmt(counts[x.id]||0)}</td></tr>`).join(''):'<tr><td colspan="4">ఇంకా devotee accounts లేవు.</td></tr>';
+    status.textContent=`Updated: ${new Date().toLocaleString('en-IN')} • ${profiles.length} devotees • ${entries.length} cloud entries`;
+  }catch(err){status.textContent='Dashboard data load కాలేదు: '+(err.message||'Unknown error')+'. RLS policies / table access చెక్ చేయాలి.';}
+}
+document.querySelectorAll('.adminNav button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.adminNav button').forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.adminPanel').forEach(panel=>panel.classList.toggle('active',panel.id===btn.dataset.panel));
+}));
+document.getElementById('refreshDashboard').addEventListener('click',loadAdminDashboard);
+document.getElementById('openTracker').addEventListener('click',()=>{document.getElementById('adminDashboard').hidden=true;document.getElementById('trackerMain').hidden=false;window.scrollTo(0,0)});
+
+async function callAdminFunction(body){
+  const {data,error}=await authClient.functions.invoke('admin-create-devotee',{body});
+  if(error)throw error;
+  if(data&&data.error)throw new Error(data.error);
+  return data;
+}
+document.getElementById('createDevoteeBtn').addEventListener('click',async()=>{
+  const status=document.getElementById('createDevoteeStatus'),btn=document.getElementById('createDevoteeBtn');
+  const full_name=document.getElementById('newDevoteeName').value.trim(),phone=document.getElementById('newDevoteePhone').value.replace(/\D/g,''),password=document.getElementById('newDevoteePassword').value;
+  if(!full_name||phone.length<10||phone.length>15||password.length<8){status.textContent='పేరు, సరైన మొబైల్, కనీసం 8 అక్షరాల Password ఇవ్వండి.';return;}
+  btn.disabled=true;status.textContent='Account సృష్టిస్తున్నాం…';
+  try{await callAdminFunction({action:'create_devotee',full_name,phone,password});status.textContent='Devotee account సృష్టించబడింది ✓';document.getElementById('newDevoteeName').value='';document.getElementById('newDevoteePhone').value='';document.getElementById('newDevoteePassword').value='';await loadAdminDashboard();}
+  catch(e){status.textContent='Account సృష్టించలేకపోయాం: '+(e.message||'Edge Function error');}finally{btn.disabled=false;}
+});
+document.getElementById('resetDevoteeBtn').addEventListener('click',async()=>{
+  const status=document.getElementById('resetDevoteeStatus'),btn=document.getElementById('resetDevoteeBtn');
+  const phone=document.getElementById('resetDevoteePhone').value.replace(/\D/g,''),new_password=document.getElementById('resetDevoteePassword').value;
+  if(phone.length<10||phone.length>15||new_password.length<8){status.textContent='సరైన మొబైల్ నంబర్, కనీసం 8 అక్షరాల కొత్త Password ఇవ్వండి.';return;}
+  btn.disabled=true;status.textContent='Password reset చేస్తున్నాం…';
+  try{await callAdminFunction({action:'reset_password',phone,new_password});status.textContent='Password reset అయింది ✓';document.getElementById('resetDevoteePassword').value='';}
+  catch(e){status.textContent='Reset కాలేదు: '+(e.message||'Edge Function error');}finally{btn.disabled=false;}
+});
+
+(async()=>{
+  if (!window.supabase || SUPABASE_PUBLIC_KEY.includes('PASTE_')) { showLogin('Setup pending: Supabase Publishable/anon key జోడించిన తర్వాత login పనిచేస్తుంది.'); return; }
+  authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+  const {data:{session}}=await authClient.auth.getSession();
+  await allowAdmin(session);
+  authClient.auth.onAuthStateChange((event,session)=>{
+    // Supabase may emit transient auth events when the device loses connectivity.
+    // Do not turn those events into a logout; offline handwriting remains local.
+    if (!navigator.onLine && (event==='SIGNED_OUT' || !session)) return;
+    if (!navigator.onLine && swamySession && session && swamySession.user.id===session.user.id) return;
+    setTimeout(()=>allowAdmin(session),0);
+  });
+})();
+document.getElementById('adminLoginBtn').addEventListener('click',async()=>{
+  if(!authClient){loginMsg.textContent='ముందుగా Supabase Publishable/anon key జోడించాలి.';return;}
+  const identity=document.getElementById('loginIdentity').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  if(!identity||!password){loginMsg.textContent='Login వివరాలు నమోదు చేయండి.';return;}
+  let email=identity;
+  if(loginMode==='devotee'){
+    const phone=identity.replace(/\D/g,'');
+    if(phone.length<10||phone.length>15){loginMsg.textContent='సరైన మొబైల్ నంబర్ నమోదు చేయండి.';return;}
+    email=`devotee-${phone}@swamysaranam.local`;
+  }
+  const btn=document.getElementById('adminLoginBtn');btn.disabled=true;loginMsg.textContent='Login చేస్తున్నాం…';
+  const {data,error}=await authClient.auth.signInWithPassword({email,password});
+  btn.disabled=false;
+  if(error){loginMsg.textContent='Login విఫలమైంది: '+error.message;return;}
+  const {data:profile,error:profileError}=await authClient.from('profiles').select('role').eq('id',data.user.id).maybeSingle();
+  if(profileError||!profile||(loginMode==='admin'?profile.role!=='admin':profile.role!=='devotee')){await authClient.auth.signOut();loginMsg.textContent='ఈ Login విధానానికి ఈ అకౌంట్ అనుమతి లేదు.';return;}
+  await allowAdmin(data.session);
+});
+</script>
+</body></html>

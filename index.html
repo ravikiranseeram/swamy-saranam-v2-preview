@@ -363,6 +363,14 @@ body{background-color:#090d19}
 @media(max-width:700px){#swamy-interactive-network{opacity:.34}}
 @media(prefers-reduced-motion:reduce){#swamy-interactive-network{display:none}}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="application-name" content="SWAMY SARANAM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SWAMY SARANAM">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head><body>
 
 <style id="intro-mindcloud-theme">
@@ -1182,5 +1190,13 @@ input[type="search"]:focus,input[placeholder*="Search" i]:focus,input[placeholde
  }
  resize();raf=requestAnimationFrame(draw);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);}else{last=0;raf=requestAnimationFrame(draw);}});
 })();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA service worker registration failed:", err));
+  });
+}
 </script>
 </body></html>

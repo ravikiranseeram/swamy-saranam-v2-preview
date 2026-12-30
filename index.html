@@ -1,4 +1,4 @@
-<!doctype html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#211605"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Swamy Saranam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>SWAMY SARANAM - 1 Lakh Handwriting Tracker</title>
+<!doctype html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#211605"><title>SWAMY SARANAM - 1 Lakh Handwriting Tracker</title>
 <style>
 :root{--bg:#100d08;--p:#241b10;--g:#f2cf82;--m:#c4b69b;--l:#634b28}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39270e,#100d08 60%);color:#fff7e7;font-family:system-ui,"Noto Sans Telugu",sans-serif}main{max-width:760px;margin:auto;padding:12px}.hero{text-align:center;padding:12px}.hero h1{color:var(--g);font-size:28px;margin:7px}.muted,.small{color:var(--m);font-size:12px;line-height:1.5}.card{background:linear-gradient(145deg,#2b2112,#1b150c);border:1px solid var(--l);border-radius:16px;padding:13px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.metric small{display:block;color:var(--m);font-size:11px}.metric b{display:block;color:var(--g);font-size:24px;margin-top:4px;font-variant-numeric:tabular-nums}h2{font-size:16px;color:var(--g);margin:0 0 9px}.bar{height:9px;background:#49391f;border-radius:10px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b47a26,#ffe39b)}button{border:0;border-radius:11px;padding:12px;background:linear-gradient(135deg,#f1ce7d,#c28b35);color:#241706;font-weight:800;font-size:14px}button.alt{background:#382a16;color:var(--g);border:1px solid var(--l)}button:disabled{opacity:.4}.actions{display:flex;gap:8px;margin-top:9px}.actions button{flex:1}.live{background:#2a200f;border:1px solid #9b7638;border-radius:14px;padding:11px;margin:9px 0}.livegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}.livegrid small{display:block;color:var(--m);font-size:10px}.livegrid b{display:block;color:var(--g);font-size:16px;margin-top:4px}#pad{width:100%;height:175px;background:#fffdf6;border:2px solid #d7b56c;border-radius:12px;display:block;touch-action:none}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--l);border-radius:20px;padding:4px 8px;color:var(--g);font-size:11px}.timer{font-size:24px;color:var(--g);font-weight:800;font-variant-numeric:tabular-nums}input[type=number]{width:65px;background:#120e08;border:1px solid var(--l);color:white;padding:7px;border-radius:8px}#pageList{height:300px;overflow:auto;background:#171108;border:1px solid var(--l);border-radius:9px;position:relative}#inner{position:relative}.written{height:43px;position:absolute;left:0;right:0;display:flex;align-items:center;gap:8px;background:#fffdf6;border-bottom:1px solid #ddd;color:#87652b;padding:2px 7px}.written .countLabel{font-size:13px;color:#87652b;font-weight:700}.written span{font-size:10px;min-width:26px}.writingbox{display:grid;grid-template-columns:1fr;gap:12px;background:transparent;border:0;padding:0;overflow:visible;touch-action:pan-y}.handline{height:150px;background:#fffdf6;border:2px solid #d7b56c;border-radius:12px;position:relative;overflow:hidden}.handline:after{content:'';position:absolute;left:8px;right:8px;bottom:28px;border-bottom:1px solid #dce5f0;pointer-events:none}.writecanvas{width:100%;height:146px;display:block;touch-action:none;position:relative;z-index:1}.writehint{font-size:11px;color:#c4b69b;margin-top:7px}@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
 
@@ -109,11 +109,6 @@ body.sahasraOpen{overflow:hidden}
 .leaderEmpty{color:#b7c9e1;font-size:12px;padding:12px;text-align:center}
 @media(max-width:520px){.leaderRow{grid-template-columns:28px minmax(85px,1fr)}.leaderProgress{grid-column:2}.leaderPct{text-align:left}}
 
-
-#workChooser[hidden],#workspaceTopbar[hidden]{display:none!important}
-.workChooser{max-width:900px;margin:4vh auto;padding:14px}.workChooserFrame{text-align:center}.workChooser .introFeature{grid-template-columns:repeat(2,minmax(0,1fr))}.workChooser .introMini{border:1px solid rgba(128,177,226,.28);color:inherit;font:inherit;width:100%;cursor:pointer}.workChooser .introMini .ico{display:block}.workChooser .introMini p{margin-top:5px}@media(max-width:620px){.workChooser .introFeature{grid-template-columns:1fr}}
-
-[hidden]{display:none!important}
 </style>
 <style id="mindcloud-inspired-redesign">
 /* Complete visual refresh: MindCloud-inspired SaaS layout with Ayyappa devotional identity.
@@ -368,6 +363,81 @@ body{background-color:#090d19}
 @media(max-width:700px){#swamy-interactive-network{opacity:.34}}
 @media(prefers-reduced-motion:reduce){#swamy-interactive-network{display:none}}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="application-name" content="SWAMY SARANAM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SWAMY SARANAM">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style id="swamy-mobile-first-optimization">
+/* Mobile-first responsive presentation only. No tracker/auth/cloud logic changed. */
+html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{width:100%;min-width:0;overflow-x:hidden}
+img,canvas,svg,video{max-width:100%}
+button,input,textarea,select{font:inherit;max-width:100%}
+button{min-height:44px;touch-action:manipulation}
+@media(max-width:700px){
+  body{font-size:15px}
+  main,#trackerMain,#adminDashboard{width:100%;max-width:100%;margin:0 auto;padding:12px 12px 34px}
+  #appShell{width:100%;max-width:100%;overflow-x:hidden}
+  .hero{padding:20px 14px!important;text-align:center;overflow-wrap:anywhere}
+  .hero h1,.introTitle{font-size:clamp(25px,7vw,34px)!important;line-height:1.35!important;overflow-wrap:anywhere}
+  .card,.leaderboardCard,.live{width:100%;min-width:0;margin:10px 0;padding:14px;border-radius:17px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+  .metric{min-width:0;min-height:88px;padding:12px!important}
+  .metric small{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+  .metric b{font-size:clamp(19px,5vw,25px);overflow-wrap:anywhere}
+  .row{align-items:flex-start;gap:8px}
+  .row>*{min-width:0}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .actions button{width:100%;min-width:0;padding:12px 8px}
+  #loginGate{width:calc(100% - 24px);max-width:440px;margin:5vh auto 22px;padding:20px 16px}
+  #loginGate input,#adminDashboard input,#adminDashboard select,#adminDashboard textarea{width:100%;min-height:46px;font-size:16px}
+  #introJourney{min-height:100svh;padding:16px 12px!important;align-items:flex-start}
+  .introPage{width:100%;max-width:100%}
+  .introFrame{padding:22px 15px!important;border-radius:20px}
+  .ayyappaVisual{width:min(68vw,260px);margin:14px auto 8px}
+  .ayyappaVisual img{max-height:38svh}
+  .introCards,.introFeature{grid-template-columns:1fr!important;gap:10px}
+  .introMini{padding:16px;min-height:unset}
+  #pairTapStage{width:100%;min-height:230px!important;padding:10px 4px}
+  #pairTapDeity{width:min(68vw,245px)!important;max-height:260px!important}
+  #pairTapCard .pairControls{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+  #pairTapCard .pairControls button{width:100%;min-height:62px!important;font-size:clamp(17px,5vw,21px)!important;padding:10px 6px}
+  #writingBox,.writingbox{grid-template-columns:1fr!important;width:100%;gap:12px}
+  .handline{width:100%;height:160px}
+  .writecanvas{width:100%;height:156px}
+  #adminDashboard{padding:10px 8px 30px}
+  #adminDashboard .hero{padding:20px 10px!important}
+  .adminNav{display:flex;gap:7px;padding:8px 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .adminNav button{flex:0 0 auto;min-height:42px;padding:9px 12px;white-space:nowrap}
+  .adminPanel{min-width:0}
+  .adminPanel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .adminPanel> .card,.adminPanel .card{min-width:0}
+  .adminTable{min-width:680px;font-size:12px}
+  .adminPanel [style*="overflow:auto"],.adminPanel [style*="overflow: auto"]{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .leaderboardHead{align-items:flex-start}
+  .leaderRow{grid-template-columns:28px minmax(0,1fr)!important;gap:8px}
+  .leaderProgress{grid-column:2}
+  .leaderPct{text-align:left}
+  #pad{height:155px}
+  .small,.muted,.leaderMeta{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+  h2{font-size:17px;line-height:1.45}
+}
+@media(max-width:380px){
+  main,#trackerMain{padding-left:8px;padding-right:8px}
+  .grid,.adminPanel .grid{grid-template-columns:1fr!important}
+  #pairTapCard .pairControls{grid-template-columns:1fr 1fr!important}
+  .metric b{font-size:21px}
+}
+@media(min-width:701px) and (max-width:980px){
+  #trackerMain,#adminDashboard{width:100%;padding:18px}
+  .adminTable{min-width:680px}
+}
+</style>
+
 </head><body>
 
 <style id="intro-mindcloud-theme">
@@ -392,7 +462,7 @@ body{background-color:#090d19}
 #pairTapCard .pairControls{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pairTapCard button{min-height:76px;font-size:20px}
 @media(max-width:620px){#pairTapStage{min-height:270px}#pairTapDeity{width:min(78vw,260px);max-height:290px}}.introActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.introActions button{min-width:155px;cursor:pointer}.introDots{display:flex;gap:8px;justify-content:center;margin:18px 0 0}.introDots i{width:8px;height:8px;border-radius:50%;background:#385577}.introDots i.on{background:#75bdff;box-shadow:0 0 12px #65baff}.introCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left;margin:22px 0}.introMini{position:relative;overflow:hidden;border:1px solid rgba(128,177,226,.22);background:linear-gradient(145deg,rgba(19,42,72,.94),rgba(12,29,52,.96));border-radius:17px;padding:17px;box-shadow:0 12px 35px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;}.introMini b{display:block;color:#d7edff;margin-bottom:6px}.introMini p{margin:0;color:#a9bdd5;font-size:13px;line-height:1.7}.introMini.interactive{cursor:pointer;outline:none}.introMini.interactive:hover,.introMini.interactive:focus-visible{transform:translateY(-6px) scale(1.015);border-color:rgba(101,186,255,.8);background:linear-gradient(145deg,rgba(29,70,116,.98),rgba(35,43,100,.98));box-shadow:0 0 0 1px rgba(101,186,255,.18),0 16px 38px rgba(0,0,0,.25),0 0 30px rgba(78,166,255,.30),0 0 48px rgba(139,123,255,.18)}.introMini.interactive:active{transform:translateY(-2px) scale(.99)}.introFeature{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.introFeature .introMini{text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center}.introFeature .ico{font-size:30px;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(101,186,255,.35))}.introFeature .introMini b{font-size:15px}.introFeature .introMini p{font-size:12px}@keyframes introFade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@media(max-width:620px){.introCards{grid-template-columns:1fr}.introFeature{grid-template-columns:1fr}.introFeature .introMini{min-height:120px;flex-direction:row;gap:14px;text-align:left;justify-content:flex-start}.introFeature .ico{margin:0}.introFrame{padding:20px 15px}}@media(prefers-reduced-motion:reduce){.introMini{transition:none}}
 </style>
-<section id="introJourney" aria-label="Swamy Saranam welcome" hidden>
+<section id="introJourney" aria-label="Swamy Saranam welcome">
  <div class="introPage" id="introWelcome"><div class="introFrame">
   <div class="introEyebrow">SWAMY SARANAM • A DEVOTIONAL JOURNEY</div>
   <div class="ayyappaVisual"><img src="ayyappa-cutout.png" alt="Ayyappa Swamy" loading="eager"></div>
@@ -429,27 +499,7 @@ body{background-color:#090d19}
   <p class="muted" style="text-align:center">Devotee అకౌంట్లను Admin మాత్రమే సృష్టిస్తారు. Public Signup లేదు.</p>
 </section>
 <div id="appShell" hidden>
-<section id="workChooser" class="workChooser" hidden aria-label="Choose your work">
-  <div class="introFrame workChooserFrame">
-    <div class="introEyebrow">SWAMY SARANAM • YOUR WORKSPACE</div>
-    <h1 class="introTitle">మీ నామస్మరణ ప్రయాణం</h1>
-    <p class="introSub">మీరు చేయాలనుకునే పనిని ఎంచుకోండి. ఎంచుకున్న భాగం మాత్రమే తెరుచుకుంటుంది.</p>
-    <div class="introFeature">
-      <button class="introMini interactive" type="button" data-work-choice="tap"><span class="ico">🙏</span><b>Tap to Count</b><p>శరణం – అయ్యప్ప Pair Tap</p></button>
-      <button class="introMini interactive" type="button" data-work-choice="write"><span class="ico">✍️</span><b>Write Namam</b><p>చేతిరాతతో నామస్మరణ</p></button>
-      <button class="introMini interactive" type="button" data-work-choice="message"><span class="ico">💬</span><b>Message to Admin</b><p>Admin‌కు సందేశం పంపండి</p></button>
-      <button class="introMini interactive adminOnlyChoice" type="button" data-work-choice="admin" hidden><span class="ico">📊</span><b>Admin Dashboard</b><p>Mission Control & Devotee Management</p></button>
-    </div>
-  </div>
-</section>
-<div id="workspaceTopbar" hidden style="max-width:1100px;margin:12px auto;padding:0 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-  <span class="pill" id="workspaceLabel">SWAMY SARANAM</span>
-  <button class="alt" id="backToWorkChooser" type="button" style="padding:9px 14px">← పనుల ఎంపికకు వెనుకకు</button>
-</div>
-<section id="messageWorkspace" hidden style="max-width:760px;margin:20px auto;padding:12px">
-  <div class="card"><h2>💬 Message to Admin</h2><p class="muted">Admin‌కు సందేశం పంపే సదుపాయం ఇంకా Cloud message system‌తో అనుసంధానం కాలేదు.</p><p class="small">ఈ భాగం ప్రస్తుతం సమాచారం మాత్రమే చూపిస్తుంది. మీ tracker లెక్కలు లేదా account data మారవు.</p></div>
-</section>
-<section id="adminDashboard" hidden>
+<section id="adminDashboard">
   <header class="hero"><div>🪷 SWAMY SARANAM</div><h1>Admin Dashboard</h1><div class="muted">V2.0 • Mission Control</div></header>
   <nav class="adminNav" aria-label="Admin menu">
     <button class="active" data-panel="overviewPanel">Overview</button>
@@ -488,15 +538,15 @@ body{background-color:#090d19}
 </div></section>
 </section>
 <main id="trackerMain" hidden>
-<header class="hero" data-work-section="common"><div>🪷 AYYAPPA NAMA LEKHANAM 🪷</div><h1>స్వామియే శరణం అయ్యప్ప</h1><div class="muted">SWAMY SARANAM • LIVE HANDWRITING TRACKER</div></header>
-<section class="leaderboardCard" data-work-section="write" aria-live="polite"><div class="leaderboardHead"><div><h2>🏆 భక్తుల నామస్మరణ ప్రగతి</h2><div class="leaderMeta">గత 24 గంటల్లో ఏదో ఒక విధానంలో కనీసం 30 నామాలు పూర్తి చేసినవారే కనిపిస్తారు • మీ స్థానం Liveగా మారుతుంది</div></div><span class="pill" id="devoteeLeaderboardUpdated">Sync అవుతోంది…</span></div><div id="devoteeLeaderboardList" class="leaderboardList"><div class="leaderEmpty">Leaderboard లోడ్ అవుతోంది…</div></div></section>
-<section class="grid" data-work-section="write">
+<header class="hero"><div>🪷 AYYAPPA NAMA LEKHANAM 🪷</div><h1>స్వామియే శరణం అయ్యప్ప</h1><div class="muted">SWAMY SARANAM • LIVE HANDWRITING TRACKER</div></header>
+<section class="leaderboardCard" aria-live="polite"><div class="leaderboardHead"><div><h2>🏆 భక్తుల నామస్మరణ ప్రగతి</h2><div class="leaderMeta">గత 24 గంటల్లో ఏదో ఒక విధానంలో కనీసం 30 నామాలు పూర్తి చేసినవారే కనిపిస్తారు • మీ స్థానం Liveగా మారుతుంది</div></div><span class="pill" id="devoteeLeaderboardUpdated">Sync అవుతోంది…</span></div><div id="devoteeLeaderboardList" class="leaderboardList"><div class="leaderEmpty">Leaderboard లోడ్ అవుతోంది…</div></div></section>
+<section class="grid">
 <div class="card metric"><small>మొత్తం రాసినవి</small><b id="total">0</b></div><div class="card metric"><small>మిగిలినవి</small><b id="remain">1,00,000</b></div><div class="card metric"><small>ఈ రోజు రాసినవి</small><b id="today">0</b></div><div class="card metric"><small>పూర్తి శాతం</small><b id="pct">0%</b></div>
 </section>
-<section class="card" data-work-section="write"><div class="row"><h2>లక్ష నామాల ప్రగతి</h2><span class="pill" id="days">—</span></div><div class="bar"><i id="allbar"></i></div><div class="small" id="progress">0 / 1,00,000</div></section>
+<section class="card"><div class="row"><h2>లక్ష నామాల ప్రగతి</h2><span class="pill" id="days">—</span></div><div class="bar"><i id="allbar"></i></div><div class="small" id="progress">0 / 1,00,000</div></section>
 <!-- Live calculations shown immediately above the drawing canvas -->
-<section class="live" data-work-section="write"><div class="row"><b style="color:var(--g)">⚡ LIVE రాత వేగం</b><span class="pill" id="liveState">Timer ఆఫ్</span></div><div class="livegrid" style="margin-top:9px"><div><small>ఒక్క నామానికి</small><b id="perName">—</b></div><div><small>గంటకు నామాలు</small><b id="perHour">—</b></div><div><small>ఈరోజు మిగిలిన సమయం</small><b id="todayETA">—</b></div></div><div class="bar"><i id="todaybar"></i></div><div class="small" id="liveText">Start నొక్కి చేతితో రాయండి. తర్వాతి లైన్ ప్రారంభించగానే ఆటో సేవ్ అవుతుంది.</div></section>
-<section class="card" id="sahasraInlineCard" data-work-section="write" style="border-color:rgba(255,205,105,.42);background:linear-gradient(145deg,rgba(15,35,66,.98),rgba(31,34,76,.98));text-align:center">
+<section class="live"><div class="row"><b style="color:var(--g)">⚡ LIVE రాత వేగం</b><span class="pill" id="liveState">Timer ఆఫ్</span></div><div class="livegrid" style="margin-top:9px"><div><small>ఒక్క నామానికి</small><b id="perName">—</b></div><div><small>గంటకు నామాలు</small><b id="perHour">—</b></div><div><small>ఈరోజు మిగిలిన సమయం</small><b id="todayETA">—</b></div></div><div class="bar"><i id="todaybar"></i></div><div class="small" id="liveText">Start నొక్కి చేతితో రాయండి. తర్వాతి లైన్ ప్రారంభించగానే ఆటో సేవ్ అవుతుంది.</div></section>
+<section class="card" id="sahasraInlineCard" style="border-color:rgba(255,205,105,.42);background:linear-gradient(145deg,rgba(15,35,66,.98),rgba(31,34,76,.98));text-align:center">
 <h2>🪷 అయ్యప్ప సహస్ర నామావళి</h2>
 <p class="muted">స్వామివారి దివ్య దర్శనంతో మణికంఠ నామస్మరణ చేయండి.</p>
 <div id="sahasraStage" aria-label="అయ్యప్ప స్వామికి సహస్ర నామ పుష్పార్చన">
@@ -524,11 +574,11 @@ body{background-color:#090d19}
 <div id="writingBox" class="writingbox"></div>
 <div class="writehint" id="writeHint">మొదటి లైన్‌లో SWAMY SARANAM రాయడం ప్రారంభించండి.</div>
 </section>
-<section class="card" data-work-section="write"><h2>📊 ఈ రోజు పని లెక్క</h2><div class="grid"><div class="card metric"><small>ఈరోజు లక్ష్యం</small><b id="dayTarget">—</b></div><div class="card metric"><small>ఈరోజు ఇంకా రాయాలి</small><b id="dayRemain">—</b></div><div class="card metric"><small>ఈరోజు రాసిన సమయం</small><b id="spent">0 ని</b></div><div class="card metric"><small>మిగిలిన రాత సమయం</small><b id="workETA">—</b></div></div><div class="row" style="margin-top:8px"><span class="small">రోజుకు కేటాయించే గంటలు</span><input id="hours" type="number" min="1" max="16" value="6"></div><p class="muted" id="dailyAdvice">రాత వేగం నమోదైన తర్వాత లెక్క చూపిస్తాం.</p></section>
-<section class="card" data-work-section="write"><h2>⏱️ Active Writing Timer</h2><div class="row"><div class="timer" id="timer">00:00:00</div><span class="pill" id="timerState">Timer రెడీ</span></div><div class="actions"><button id="start">Start</button><button class="alt" id="pause">Pause</button><button class="alt" id="reset">Reset</button></div><p class="muted">ప్రతి నామం రాసేటప్పుడు Timer నడపండి. Save చేసిన వెంటనే ఆ నామానికి పట్టిన active time నమోదు అవుతుంది. విరామంలో Pause చేయండి.</p></section>
-<section class="card" data-work-section="write"><h2>🎯 మొత్తం లక్ష్యానికి మిగిలిన సమయం</h2><div class="grid"><div class="card metric"><small>ప్రస్తుత వేగం / గంట</small><b id="avgRate">—</b></div><div class="card metric"><small>లక్ష్యానికి మిగిలిన సమయం</small><b id="totalETA">—</b></div></div><p class="muted" id="advice">మొదటి 3 నామాల తర్వాత ప్రారంభ అంచనా; 20–30 నామాల తర్వాత మరింత నమ్మదగిన అంచనా.</p></section>
-<section class="card" data-work-section="write"><div class="row"><h2>📖 చేతిరాత పేజీ</h2><span class="pill" id="pageNo">పేజీ 1</span></div><div class="row"><span class="small" id="pageCount">0 / 5,000</span><div class="actions" style="margin:0"><button class="alt" id="prev">←</button><button class="alt" id="next">→</button></div></div><div id="pageList"><div id="inner"></div></div><p class="small">ఒక్కో పేజీకి 5,000 నామాలు. పూర్తయితే తదుపరి పేజీ ఆటోమేటిక్‌గా మొదలవుతుంది.</p></section>
-<section class="card" data-work-section="write"><h2>💾 Backup</h2><p class="muted">V2.0 కొత్త ప్రారంభం: Live అయిన తర్వాత రాసే నామాలే ఈ అకౌంట్‌లో ఉంటాయి. పాత Tracker డేటా లేదా పాత Backup ఇక్కడికి తీసుకురాదు.</p><div class="actions"><button class="alt" id="export">Backup Export</button><button class="alt" id="importBtn" disabled title="V2 fresh start: old backups are not imported">Backup Import నిలిపివేయబడింది</button><input id="file" type="file" accept="application/json" hidden></div><p class="small" id="dbstatus">Count-only Database సిద్ధమవుతోంది…</p><p class="small" id="cloudStatus">Cloud Sync: Login తర్వాత కనెక్ట్ అవుతుంది.</p></section>
+<section class="card"><h2>📊 ఈ రోజు పని లెక్క</h2><div class="grid"><div class="card metric"><small>ఈరోజు లక్ష్యం</small><b id="dayTarget">—</b></div><div class="card metric"><small>ఈరోజు ఇంకా రాయాలి</small><b id="dayRemain">—</b></div><div class="card metric"><small>ఈరోజు రాసిన సమయం</small><b id="spent">0 ని</b></div><div class="card metric"><small>మిగిలిన రాత సమయం</small><b id="workETA">—</b></div></div><div class="row" style="margin-top:8px"><span class="small">రోజుకు కేటాయించే గంటలు</span><input id="hours" type="number" min="1" max="16" value="6"></div><p class="muted" id="dailyAdvice">రాత వేగం నమోదైన తర్వాత లెక్క చూపిస్తాం.</p></section>
+<section class="card"><h2>⏱️ Active Writing Timer</h2><div class="row"><div class="timer" id="timer">00:00:00</div><span class="pill" id="timerState">Timer రెడీ</span></div><div class="actions"><button id="start">Start</button><button class="alt" id="pause">Pause</button><button class="alt" id="reset">Reset</button></div><p class="muted">ప్రతి నామం రాసేటప్పుడు Timer నడపండి. Save చేసిన వెంటనే ఆ నామానికి పట్టిన active time నమోదు అవుతుంది. విరామంలో Pause చేయండి.</p></section>
+<section class="card"><h2>🎯 మొత్తం లక్ష్యానికి మిగిలిన సమయం</h2><div class="grid"><div class="card metric"><small>ప్రస్తుత వేగం / గంట</small><b id="avgRate">—</b></div><div class="card metric"><small>లక్ష్యానికి మిగిలిన సమయం</small><b id="totalETA">—</b></div></div><p class="muted" id="advice">మొదటి 3 నామాల తర్వాత ప్రారంభ అంచనా; 20–30 నామాల తర్వాత మరింత నమ్మదగిన అంచనా.</p></section>
+<section class="card"><div class="row"><h2>📖 చేతిరాత పేజీ</h2><span class="pill" id="pageNo">పేజీ 1</span></div><div class="row"><span class="small" id="pageCount">0 / 5,000</span><div class="actions" style="margin:0"><button class="alt" id="prev">←</button><button class="alt" id="next">→</button></div></div><div id="pageList"><div id="inner"></div></div><p class="small">ఒక్కో పేజీకి 5,000 నామాలు. పూర్తయితే తదుపరి పేజీ ఆటోమేటిక్‌గా మొదలవుతుంది.</p></section>
+<section class="card"><h2>💾 Backup</h2><p class="muted">V2.0 కొత్త ప్రారంభం: Live అయిన తర్వాత రాసే నామాలే ఈ అకౌంట్‌లో ఉంటాయి. పాత Tracker డేటా లేదా పాత Backup ఇక్కడికి తీసుకురాదు.</p><div class="actions"><button class="alt" id="export">Backup Export</button><button class="alt" id="importBtn" disabled title="V2 fresh start: old backups are not imported">Backup Import నిలిపివేయబడింది</button><input id="file" type="file" accept="application/json" hidden></div><p class="small" id="dbstatus">Count-only Database సిద్ధమవుతోంది…</p><p class="small" id="cloudStatus">Cloud Sync: Login తర్వాత కనెక్ట్ అవుతుంది.</p></section>
 <p class="muted" style="text-align:center">స్వామియే శరణం అయ్యప్ప 🙏</p>
 </main>
 <script>
@@ -650,7 +700,7 @@ let leaderboardTimer = null;
 let leaderboardBusy = false;
 let swamyUserRole = null;
 let introCompleted=false;
-function showLogin(message='') { swamyUserRole=null; if(leaderboardTimer){clearInterval(leaderboardTimer);leaderboardTimer=null;} if(cloudSyncTimer){clearInterval(cloudSyncTimer);cloudSyncTimer=null;} appShell.hidden=true; loginGate.hidden=false; document.getElementById('introJourney').hidden=true; document.getElementById('workChooser').hidden=true; document.getElementById('workspaceTopbar').hidden=true; document.getElementById('adminDashboard').hidden=true; document.getElementById('trackerMain').hidden=true; document.getElementById('messageWorkspace').hidden=true; loginMsg.textContent=message; if (adminBar) { adminBar.remove(); adminBar=null; } }
+function showLogin(message='') { swamyUserRole=null; if(leaderboardTimer){clearInterval(leaderboardTimer);leaderboardTimer=null;} if(cloudSyncTimer){clearInterval(cloudSyncTimer);cloudSyncTimer=null;} appShell.hidden=true; loginGate.hidden=!introCompleted; document.getElementById('introJourney').hidden=introCompleted; document.getElementById('adminDashboard').hidden=false; document.getElementById('trackerMain').hidden=true; loginMsg.textContent=message; if (adminBar) { adminBar.remove(); adminBar=null; } }
 const introJourney=document.getElementById('introJourney');
 function introShow(which){['introWelcome','introAbout','introFeatures'].forEach(id=>document.getElementById(id).hidden=id!==which);}
 document.getElementById('introStart').addEventListener('click',()=>{openIntroLogin();});
@@ -693,56 +743,23 @@ async function allowAdmin(session) {
     await authClient.auth.signOut();showLogin('ఈ ఖాతాకు Tracker అనుమతి లేదు.');return;
   }
   swamySession=session;window.swamySession=session;swamyUserRole=data.role;
+  try{await activateAccountDatabase(session.user.id);}catch(e){showLogin('ఈ అకౌంట్ storage ప్రారంభం కాలేదు: '+e.message);return;}
   loginGate.hidden=true;appShell.hidden=false;
-  document.getElementById('workChooser').hidden=false;
-  document.getElementById('workspaceTopbar').hidden=true;
-  document.getElementById('adminDashboard').hidden=true;
-  document.getElementById('trackerMain').hidden=true;
-  document.querySelectorAll('.adminOnlyChoice').forEach(el=>el.hidden=data.role!=='admin');
+  const isAdmin=data.role==='admin';
+  document.getElementById('adminDashboard').hidden=!isAdmin;
+  document.getElementById('trackerMain').hidden=isAdmin;
   window.dispatchEvent(new Event('swamy-session-ready'));
+  startLeaderboardSync();
+  if(isAdmin)loadAdminDashboard();
+  cloudStatus('కనెక్ట్ అవుతోంది…');
+  await runCloudSync();
+  startCloudSyncSchedule();
   if(adminBar)adminBar.remove();
   let badge=document.createElement('div');badge.className='row muted';badge.style.cssText='justify-content:flex-end;padding:4px 12px';
   const who=data.role==='admin'?'Admin: '+(data.full_name||session.user.email||''):(data.full_name||'Devotee');
   let label=document.createElement('span');label.textContent=who;badge.append(label);
   let out=document.createElement('button');out.className='alt';out.textContent='Logout';out.style.padding='7px 10px';out.onclick=async()=>{const uid=swamySession?.user?.id;if(uid)localStorage.removeItem(offlineProfileKey(uid));swamySession=null;window.swamySession=null;swamyUserRole=null;await authClient.auth.signOut();showLogin('Logout అయ్యింది.');};badge.append(out);appShell.prepend(badge);adminBar=badge;
 }
-
-let selectedWorkspace=null;
-async function openSelectedWorkspace(choice){
-  if(!swamySession||!swamyUserRole)return;
-  const chooser=document.getElementById('workChooser'),topbar=document.getElementById('workspaceTopbar'),dash=document.getElementById('adminDashboard'),tracker=document.getElementById('trackerMain'),message=document.getElementById('messageWorkspace');
-  if(choice==='admin'&&swamyUserRole!=='admin')return;
-  chooser.hidden=true;topbar.hidden=false;dash.hidden=true;tracker.hidden=true;message.hidden=true;
-  selectedWorkspace=choice;
-  const labels={tap:'🙏 Tap to Count',write:'✍️ Write Namam',message:'💬 Message to Admin',admin:'📊 Admin Dashboard'};
-  document.getElementById('workspaceLabel').textContent=labels[choice]||'SWAMY SARANAM';
-  if(choice==='admin'){
-    dash.hidden=false;loadAdminDashboard();return;
-  }
-  if(choice==='message'){
-    message.hidden=false;
-    window.scrollTo({top:0,behavior:'instant'});
-    return;
-  }
-  tracker.hidden=false;
-  document.querySelectorAll('#trackerMain [data-work-section]').forEach(el=>{el.hidden=choice==='tap'?!['common'].includes(el.dataset.workSection):el.dataset.workSection==='tap';});
-  // Pair Tap is the only tracker card shown in Tap mode; writing mode restores all tracker sections.
-  document.getElementById('pairTapCard').hidden=choice!=='tap';
-  if(choice==='write'){
-    try{await activateAccountDatabase(swamySession.user.id);}catch(e){cloudStatus('Storage error: '+e.message);return;}
-    window.dispatchEvent(new Event('swamy-session-ready'));
-    startLeaderboardSync();cloudStatus('కనెక్ట్ అవుతోంది…');await runCloudSync();startCloudSyncSchedule();
-  }else{
-    // Pair Tap writes the confirmed event directly to Cloud; defer handwriting-page setup.
-  }
-  window.scrollTo({top:0,behavior:'instant'});
-}
-document.querySelectorAll('[data-work-choice]').forEach(btn=>btn.addEventListener('click',()=>openSelectedWorkspace(btn.dataset.workChoice)));
-document.getElementById('backToWorkChooser').addEventListener('click',()=>{
-  document.getElementById('adminDashboard').hidden=true;document.getElementById('trackerMain').hidden=true;document.getElementById('messageWorkspace').hidden=true;
-  document.getElementById('workspaceTopbar').hidden=true;document.getElementById('workChooser').hidden=false;
-  window.scrollTo({top:0,behavior:'instant'});
-});
 
 const CRORE_GOAL=10000000;
 const adminFmt=n=>Math.max(0,Number(n)||0).toLocaleString('en-IN');
@@ -825,7 +842,7 @@ $('pairAyyappa').onclick=async()=>{
     $('pairTapStatus').textContent='ఒక నామం Cloudలో సేవ్ అయింది ✓ మళ్లీ శరణం నొక్కండి.';
     // Cloud save is confirmed; release the pair immediately. Refresh the history in background.
     pairTapReset();pairTapBusy=false;
-    if(selectedWorkspace==='write')refresh().then(()=>{page=Math.max(1,Math.ceil(total/PER));return showPage();}).catch(()=>{});
+    refresh().then(()=>{page=Math.max(1,Math.ceil(total/PER));return showPage();}).catch(()=>{});
   }catch(e){
     if(localId!==null){try{await request(db.transaction(S,'readwrite').objectStore(S).delete(localId));}catch(_){}}
     $('pairTapStatus').textContent='Save కాలేదు: '+(e.message||'మళ్లీ ప్రయత్నించండి');
@@ -1004,8 +1021,7 @@ document.getElementById('resetDevoteeBtn').addEventListener('click',async()=>{
   authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);window.authClient=authClient;
   if(!navigator.onLine){showLogin('Internet connection తప్పనిసరి. Online అయిన తర్వాత Login చేయండి.');return;}
   const {data:{session}}=await authClient.auth.getSession();
-  if(session){await authClient.auth.signOut();}
-  showLogin();
+  await allowAdmin(session);
   authClient.auth.onAuthStateChange((event,session)=>{
     // Every auth-state change is revalidated against Supabase; offline use is blocked.
     setTimeout(()=>allowAdmin(session),0);
@@ -1242,4 +1258,12 @@ input[type="search"]:focus,input[placeholder*="Search" i]:focus,input[placeholde
  resize();raf=requestAnimationFrame(draw);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);}else{last=0;raf=requestAnimationFrame(draw);}});
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA service worker:",err)));}</script></body></html>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA service worker registration failed:", err));
+  });
+}
+</script>
+</body></html>
